@@ -120,7 +120,7 @@ const row=i=>`<button class="row" data-id="${i}"><i>${short(i)[0]}</i><span>${na
 function details(i){
 let a=kids(i),b=dad(i)?kids(dad(i)).filter(k=>k!==i):[],path=[i]
 while(dad(path[0]))path.unshift(dad(path[0]))
-sheet.innerHTML=`<button class="close" aria-label="Закрыть">✕</button><small>${gen(i)} ПОКОЛЕНИЕ</small><h2>${nameOf(i)}</h2>${i==='54'?'Год рождения — 1939':''}<p>${path.map(short).join(' → ')}</p><button class="cta primary">Показать на древе</button>${wa('Предложить правку в WhatsApp','Здравствуйте! Хочу исправить данные или добавить родственника. Ветка — '+path.map(short).join(' → ')+'. ')}${dad(i)?'<h3>Отец</h3>'+row(dad(i)):''}${a.length?'<h3>Дети · '+a.length+'</h3>'+a.map(row).join(''):''}${b.length?'<h3>Братья</h3>'+b.map(row).join(''):''}`
+sheet.innerHTML=`<button class="close" aria-label="Закрыть">✕</button><small>${gen(i)} ПОКОЛЕНИЕ</small><h2>${nameOf(i)}</h2>${i==='54'?'Год рождения — 1939':''}<p>${path.map(short).join(' → ')}</p><button class="cta primary">Показать на древе</button>${wa('<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v10q0 1-2 1H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>Добавить фото','Здравствуйте! Хочу добавить фото в карточку «'+nameOf(i)+'». Ветка — '+path.map(short).join(' → ')+'.')}${wa('Предложить правку в WhatsApp','Здравствуйте! Хочу исправить данные или добавить родственника. Ветка — '+path.map(short).join(' → ')+'. ')}${dad(i)?'<h3>Отец</h3>'+row(dad(i)):''}${a.length?'<h3>Дети · '+a.length+'</h3>'+a.map(row).join(''):''}${b.length?'<h3>Братья</h3>'+b.map(row).join(''):''}`
 $('.close').onclick=()=>sheet.close()
 $('.primary').onclick=()=>{sheet.close();q.value='';show(false);focusNode(i)}
 if(!sheet.open)sheet.showModal()
