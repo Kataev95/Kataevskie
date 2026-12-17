@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#e5eee9">
+<title>Катаевы · Семейное древо</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#173c36;background:#dae6df;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{position:relative;margin:auto;max-width:620px;height:100dvh;background:#f6f7f3;display:flex;flex-direction:column;overflow:hidden}
+header{position:relative;text-align:center;padding-top:max(24px,env(safe-area-inset-top));height:clamp(170px,25dvh,252px);flex:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+h1,small,.count{position:relative}
+h1{font:normal 50px/1.05 Georgia,serif;letter-spacing:-2px;margin:6px 0}
+small{font-size:10px;font-weight:650;letter-spacing:2.6px}
+.count{font-size:13px;font-weight:500}
+button,input,a{font:inherit;color:inherit;border:0;background:none;text-decoration:none}
+button,a{cursor:pointer;touch-action:manipulation}
+button:active,a:active{opacity:.72}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+label,nav,nav button,footer a,.row,.cta{display:flex;align-items:center;gap:9px}
+label{position:relative;margin:-24px 18px 14px;padding:0 15px;height:48px;flex:none;background:#fffffff5;border-radius:17px;box-shadow:0 4px 20px #163c3620;color:#657b74}
+input{width:100%;min-width:0;font-size:16px;outline:none;color:#163c36}
+label:focus-within{outline:2px solid #639683}
+nav{margin:0 18px 12px;background:#e6ebe6;border-radius:14px;padding:4px;gap:2px}
+nav button{flex:1;justify-content:center;height:36px;font-size:14px;border-radius:11px;font-weight:550}
+nav svg{width:18px}
+.on{background:white;box-shadow:0 1px 5px #1233}
+section{position:relative;flex:1;min-height:0}
+#map{overflow:hidden;touch-action:none;user-select:none;background:radial-gradient(#d5ded8 .9px,transparent 1px) center/18px 18px}
+#plane{position:absolute;transform-origin:0 0}
+.node{position:absolute;width:112px;height:62px;background:white;border-radius:17px;border:1px solid #dce5de;box-shadow:0 4px 10px #123b3010;font-weight:600;letter-spacing:-.3px;padding:0;touch-action:none}
+.node span{display:block;color:#74857e;pointer-events:none;font-size:11px;font-weight:400;margin-top:5px;letter-spacing:0}
+.active{color:#fff;background:#19594c;border-color:#19594c;box-shadow:0 5px 16px #10443833}
+.active span{color:#d9ede3}
+#plane svg{position:absolute;width:1px;height:1px;overflow:visible;color:#8daea0;stroke-width:1.6}
+aside{position:absolute;right:14px;bottom:12px;display:grid;gap:1px;box-shadow:0 3px 14px #15392820;border-radius:15px;overflow:hidden;background:#e2e8e4}
+aside button,.close{width:44px;height:44px;background:white;display:grid;place-items:center}
+footer{padding:10px 18px max(14px,env(safe-area-inset-bottom));box-shadow:0 -4px 14px #1231;background:white;position:relative}
+footer a,.cta{justify-content:center;background:#e2f5e9;color:#126346;height:48px;border-radius:16px;font-weight:600;font-size:14px}
+#list{overflow:auto;padding:0 18px 14px}
+.row{width:100%;text-align:left;background:white;margin:6px 0;padding:13px;border-radius:16px;font-weight:550}
+.row i{background:#e6f0e9;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font:23px Georgia}
+.row span{flex:1}
+em{display:block;margin-top:4px;font:12px Arial;color:#677e75}
+dialog{border:none;border-radius:28px 28px 0 0;margin:auto auto 0;padding:22px 20px max(24px,env(safe-area-inset-bottom));color:inherit;width:min(100%,620px);max-width:100%;max-height:85dvh;background:#f6f7f3}
+dialog::backdrop{background:#0e262577;backdrop-filter:blur(4px)}
+.close{position:absolute;right:14px;top:14px;border-radius:50%}
+h2{font:30px Georgia;margin:12px 35px 8px 0}
+h3{font-size:14px;margin:18px 0 8px}
+.cta{width:100%;margin-top:12px}
+.primary{background:#19594c;color:white}
+p{line-height:1.5;color:#516c62}
+[hidden]{display:none!important}
+@media(max-height:700px){header{height:143px;padding-top:12px}h1{font-size:40px}label{margin-bottom:8px;height:42px}nav{margin-bottom:6px}}
+</style>
+<main>
+<header><canvas></canvas><small>СЕМЕЙНОЕ ДРЕВО</small><h1>Катаевы</h1><div class="count">44 человека　·　7 поколений</div></header>
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Найти родственника" aria-label="Найти родственника"></label>
+<nav><button class="on"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Древо</button><button><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg>Список</button></nav>
+<section id="map"><div id="plane"></div><aside>
+<button aria-label="Увеличить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+<button aria-label="Уменьшить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+<button aria-label="К началу древа"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+</aside></section><section id="list" hidden></section>
+<footer></footer></main>
+<dialog></dialog>
+<script>
+const $=q=>document.querySelector(q),map=$('#map'),plane=$('#plane'),list=$('#list'),q=$('input'),sheet=$('dialog'),tabs=document.querySelectorAll('nav button')
+function landscape(){
+let c=$('canvas'),g=c.getContext('2d'),w=c.width=c.clientWidth*3,h=c.height=c.clientHeight*3,seed=185
+const rnd=()=> (seed=seed*16807%2147483647)/2147483647
+let sky=g.createLinearGradient(0,0,0,h)
+;['#dbeae7','#f8f2dc','#edc897'].forEach((a,i)=>sky.addColorStop(i/2,a))
+g.fillStyle=sky;g.fillRect(0,0,w,h)
+g.fillStyle='#fff9dc';g.beginPath();g.arc(w*.77,h*.48,h*.085,0,7);g.fill()
+for(let j=0;j<6;j++){
+let y=0,vel=0
+g.fillStyle=['#b8c9bf','#94b1a8','#739890','#527f76','#2d6159','#143f3c'][j]
+for(let i=0;i<w;i++){
+let x=i/w;vel=vel*.95+(rnd()-.5)*1.8;y=y*.98+vel
+let top=h*(.68+j*.078-Math.abs(x-.5)*.62+Math.sin(x*13+j*4)*.058+Math.sin(x*27+j)*.024)+y*.55
+g.fillRect(i,top,1,h)
+if(j>2&&rnd()<.17){let a=rnd()*h*.022*(j-2);g.beginPath();g.moveTo(i-a*.22,top+6);g.lineTo(i,top-a);g.lineTo(i+a*.22,top+6);g.fill()}
+}
+let mist=g.createLinearGradient(0,h*(.45+j*.084),0,h*(.83+j*.08));mist.addColorStop(0,'#fff9e500');mist.addColorStop(1,'#fff9e59c');if(j<5){g.fillStyle=mist;g.fillRect(0,0,w,h)}
+}
+g.strokeStyle='#395951';g.lineWidth=2.6
+for(let [x,y,a] of [[.12,.34,15],[.17,.29,10],[.19,.39,8]]){g.beginPath();g.moveTo(x*w-a,y*h);g.quadraticCurveTo(x*w-a*.3,y*h,x*w,y*h+a*.48);g.quadraticCurveTo(x*w+a*.3,y*h,x*w+a,y*h-a*.15);g.stroke()}
+}
+landscape()
+const data={"51": ["Муслим Катаев", "52"], "52": ["1иса Ширваниевич Катаев", "54"], "53": ["Зелимхан Катаев", "52"], "54": ["Ширвани Зайндиевич Катаев", "59"], "55": ["Муса Катаев", "54"], "56": ["Сулиман Катаев", "54"], "57": ["Ахмед Катаев", "55"], "58": ["Магомед Катаев", "55"], "59": ["Зайди Катаев", "510"], "510": ["Кати", "511"], "511": ["Шо1ип", "519"], "512": ["Мохьмуд", "511"], "513": ["Хьамид", "511"], "514": ["Мутуша", "510"], "515": ["Хьасан", "514"], "516": ["Нуда", "514"], "517": ["Хьамзат", "515"], "518": ["Зелимхан", "516"], "519": ["Сар1алап", null], "520": ["Ванга", "513"], "521": ["Усама", "513"], "522": ["Салман", "513"], "523": ["Увайс", "513"], "524": ["Лом Али", "520"], "525": ["Ваха", "524"], "526": ["Висхан", "524"], "527": ["Висхаж", "524"], "528": ["Руслан", "521"], "529": ["Абу Язид", "521"], "530": ["Абу Бакар", "521"], "531": ["Леча", "522"], "532": ["Билал", "523"], "533": ["Муслим", "523"], "534": ["Хьуьсейн", "514"], "535": ["1ела", "528"], "536": ["Дени", "528"], "537": ["Исма1ал", "529"], "538": ["Мохьмад", "529"], "539": ["Ислам", "529"], "540": ["1умар", "529"], "541": ["Ильяс", "529"], "542": ["Висхан", "526"], "543": ["Хьамид", "530"], "544": ["Адам", "530"]},ids=Object.keys(data),dad=i=>data[i][1],kids=i=>ids.filter(k=>dad(k)===i),root=ids.find(i=>!dad(i)),gen=i=>dad(i)?1+gen(dad(i)):1,nameOf=i=>data[i][0],short=i=>nameOf(i).split(' Катаев')[0].split(' Ширваниевич')[0].split(' Зайндиевич')[0]
+const wa=(title,msg)=>`<a class="cta" href="https://wa.me/79214287575?text=${encodeURIComponent(msg)}"><svg viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 3 3l-5 1z"/><path fill="currentColor" stroke="none" d="M8 6q1-.5 2 3l-1 1.6q1 2.4 4.3 4l1.5-1.6 3.2 1.6q.1 3.6-4 2.7Q7 15 6.5 9 6.4 7 8 6"/></svg>${title}</a>`
+$('footer').innerHTML=wa('Добавить или исправить в WhatsApp','Здравствуйте! Хочу дополнить семейное древо Катаевых. ')
+$('footer a').style.margin=0
+let selected=root,X,Y,Z,pos={},lines=''
+let level=[root],depth=0
+while(level.length){
+level.forEach((i,n)=>pos[i]=[(n-(level.length-1)/2)*124,depth*104])
+if(depth===6)level.forEach((i,n)=>pos[i][0]=n<4?-1054+124*n:pos[dad(i)][0])
+level=level.flatMap(kids);depth++
+}
+for(let i of ids){
+let [x,y]=pos[i]
+for(let k of kids(i))lines+=`M${x} ${y+30}C${x} ${y+54} ${pos[k][0]} ${y+50} ${pos[k][0]} ${y+74}`
+}
+plane.innerHTML=`<svg><path d="${lines}"/></svg>`+ids.map(i=>`<button data-id="${i}" class="node" style="left:${pos[i][0]-56}px;top:${pos[i][1]-31}px">${short(i)}<span>${gen(i)} поколение</span></button>`).join('')
+function draw(){
+let xs=Object.values(pos).map(p=>p[0])
+X=Math.max(map.clientWidth/2-Math.max(...xs)*Z,Math.min(map.clientWidth/2-Math.min(...xs)*Z,X))
+Y=Math.max(map.clientHeight/2-624*Z,Math.min(map.clientHeight/2,Y))
+plane.style.transform=`translate(${X}px,${Y}px) scale(${Z})`
+}
+function focusNode(i){
+selected=i
+for(let n of plane.querySelectorAll('button'))n.classList.toggle('active',n.dataset.id===i)
+Z=Math.min(1,map.clientWidth/388)
+X=map.clientWidth/2-pos[i][0]*Z;Y=(i===root?52:map.clientHeight*.44)-pos[i][1]*Z;draw()
+}
+focusNode(root)
+const row=i=>`<button class="row" data-id="${i}"><i>${short(i)[0]}</i><span>${nameOf(i)}<em>${gen(i)} поколение${dad(i)?' · Отец — '+short(dad(i)):''}</em></span>›</button>`
+function details(i){
+let a=kids(i),b=dad(i)?kids(dad(i)).filter(k=>k!==i):[],path=[i]
+while(dad(path[0]))path.unshift(dad(path[0]))
+sheet.innerHTML=`<button class="close" aria-label="Закрыть">✕</button><small>${gen(i)} ПОКОЛЕНИЕ</small><h2>${nameOf(i)}</h2>${i==='54'?'Год рождения — 1939':''}<p>${path.map(short).join(' → ')}</p><button class="cta primary">Показать на древе</button>${wa('Предложить правку в WhatsApp','Здравствуйте! Хочу исправить данные или добавить родственника. Ветка — '+path.map(short).join(' → ')+'. ')}${dad(i)?'<h3>Отец</h3>'+row(dad(i)):''}${a.length?'<h3>Дети · '+a.length+'</h3>'+a.map(row).join(''):''}${b.length?'<h3>Братья</h3>'+b.map(row).join(''):''}`
+$('.close').onclick=()=>sheet.close()
+$('.primary').onclick=()=>{sheet.close();q.value='';show(false);focusNode(i)}
+if(!sheet.open)sheet.showModal()
+sheet.scrollTop=0
+}
+sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top&&e.detail)sheet.close()}
+const norm=s=>s.toLowerCase().replace(/[1ӏ|i]/g,'').replace(/ё/g,'е').trim()
+function show(l){
+map.hidden=l;list.hidden=!l;tabs.forEach((b,j)=>b.classList.toggle('on',j===+l))
+if(l){list.innerHTML=ids.filter(i=>norm(nameOf(i)).includes(norm(q.value))).sort((a,b)=>short(a).localeCompare(short(b),'ru')).map(row).join('')||'<p>Никого не нашли. Проверьте имя или напишите нам в WhatsApp.</p>';list.scrollTop=0}
+else draw()
+}
+tabs[0].onclick=()=>{q.value='';show(false)}
+tabs[1].onclick=()=>show(true)
+q.oninput=()=>show(true)
+q.onkeydown=e=>{if(e.key==='Enter')q.blur()}
+let pts=new Map(),moved=false,start
+function geo(){let [a,b=a]=pts.values();return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]}
+function zoom(f,x=map.clientWidth/2,y=map.clientHeight/2,u=x,v=y){
+let z=Math.max(.12,Math.min(2,Z*f));X=u-(x-X)*z/Z;Y=v-(y-Y)*z/Z;Z=z;draw()
+}
+function point(e){let r=map.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+map.onpointerdown=e=>{if(e.target.closest('aside'))return
+if(!pts.size){moved=false;start=point(e)}else moved=true
+pts.set(e.pointerId,point(e));e.target.setPointerCapture(e.pointerId)}
+map.onpointermove=e=>{if(!pts.has(e.pointerId))return
+let [x,y,d]=geo();pts.set(e.pointerId,point(e));let [u,v,t]=geo()
+if(Math.hypot(u-start[0],v-start[1])>5)moved=true
+zoom(d?t/d:1,x,y,u,v)}
+map.onpointerup=map.onpointercancel=e=>pts.delete(e.pointerId)
+map.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.002),...point(e))}
+document.querySelectorAll('aside button').forEach((b,j)=>b.onclick=()=>j===2?focusNode(root):zoom(j===1 ? .75 : 1.33))
+document.onclick=e=>{let b=e.target.closest('[data-id]');if(b&&!(plane.contains(b)&&moved&&e.detail))details(b.dataset.id)}
+let width=innerWidth
+window.onresize=()=>{landscape();if(width!==innerWidth&&!map.hidden)focusNode(selected);width=innerWidth}
+</script></html>
